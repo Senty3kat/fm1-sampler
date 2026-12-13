@@ -5,7 +5,7 @@ endif()
 project(fm1sampler_vita C CXX)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=gnu++17 -O2 -Wall -Wno-unused")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=gnu++17 -O2 -Wall -Wno-unused -include cstdint")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wno-unused")
 
 set(ENGINE ${CMAKE_SOURCE_DIR}/engine)
