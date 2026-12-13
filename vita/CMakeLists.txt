@@ -31,7 +31,6 @@ target_link_libraries(${PROJECT_NAME}
   SceSysmodule_stub
   ScePower_stub
   ScePgf_stub
-  stdc++fs
   m
   c
 )
