@@ -78,7 +78,7 @@ static void draw_ops(const std::vector<UiOp> &ops, vita2d_pgf *font) {
 
 static void load_default_samples(Session &session, SamplerApp &app) {
     session.loadSamplePath("app0:samples/Bass/Acoustic.wav", false, 0);
-    session.loadSamplePath("app0:samples/Keys/Tape Key.wav", false, 1);
+    session.loadSamplePath("app0:samples/Keys/Tape_Key.wav", false, 1);
     session.loadSamplePath("app0:samples/Pads/Light.wav", false, 2);
     session.loadSamplePath("app0:samples/Drums/TrapKit.wav", true, 3);
     session.setMode(3, 3);

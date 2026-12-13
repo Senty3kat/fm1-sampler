@@ -46,9 +46,12 @@ set(VITA_VERSION  "00.10")
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
 set(VPK_FILES)
 file(GLOB_RECURSE SAMPLE_FILES "${CMAKE_SOURCE_DIR}/samples/*")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/vpk_samples")
 foreach(f ${SAMPLE_FILES})
   file(RELATIVE_PATH rel "${CMAKE_SOURCE_DIR}" "${f}")
-  list(APPEND VPK_FILES FILE "${f}" "${rel}")
+  string(REPLACE " " "_" safe "${rel}")
+  configure_file("${f}" "${CMAKE_BINARY_DIR}/vpk_samples/${safe}" COPYONLY)
+  list(APPEND VPK_FILES FILE "${CMAKE_BINARY_DIR}/vpk_samples/${safe}" "${safe}")
 endforeach()
 vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} ${PROJECT_NAME}.self
   VERSION ${VITA_VERSION}
