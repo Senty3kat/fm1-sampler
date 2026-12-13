@@ -23,6 +23,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME}
   vita2d
   SceDisplay_stub
+  SceGxm_stub
+  SceSysmem_stub
   SceCtrl_stub
   SceTouch_stub
   SceAudio_stub
@@ -31,6 +33,8 @@ target_link_libraries(${PROJECT_NAME}
   SceSysmodule_stub
   ScePower_stub
   ScePgf_stub
+  ScePvf_stub
+  pthread
   m
   c
 )
