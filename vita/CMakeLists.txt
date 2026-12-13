@@ -41,7 +41,7 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 set(VITA_APP_NAME "FM1 Sampler")
-set(VITA_TITLEID  "FMSAM00001")
+set(VITA_TITLEID  "FMSAM0001")
 set(VITA_VERSION  "00.10")
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
 set(VPK_FILES)
