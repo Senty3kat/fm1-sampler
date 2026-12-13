@@ -1,0 +1,25 @@
+name: Build Vita
+
+on:
+  push:
+    branches: [vita]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: |
+          export VITASDK="${VITASDK:-/usr/local/vitasdk}"
+          cmake -S . -B build-vita -DCMAKE_TOOLCHAIN_FILE=$VITASDK/share/vita.toolchain.cmake
+      - name: Build
+        run: |
+          export VITASDK="${VITASDK:-/usr/local/vitasdk}"
+          cmake --build build-vita -j2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fm1sampler-vita
+          path: build-vita/fm1sampler_vita.vpk
